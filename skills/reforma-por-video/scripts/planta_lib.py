@@ -5,6 +5,7 @@ import math
 from shapely.geometry import Polygon, MultiPolygon, box, LineString, MultiLineString, Point
 from shapely.ops import unary_union
 from shapely import affinity
+import marca
 def P(*p): return Polygon(p)
 def B(x0,y0,x1,y1): return box(min(x0,x1),min(y0,y1),max(x0,x1),max(y0,y1))
 S=100; _Q=[0,10,10,10]
@@ -82,8 +83,8 @@ class D:
         for i in range(3): s.rect(x+i,y,x+i+1,y+.08,INK if i%2==0 else '#fff',INK,1.4)
         for i in range(4): s.txt(x+i,y-.27,f'{i}' if i<3 else '3 m',24,500)
     def svg(s,title,extra='',bg=None):
-        b=f'<rect width="{_Q[2]*S:.0f}" height="{_Q[3]*S:.0f}" fill="{bg}"/>' if bg else ''
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_Q[2]*S:.0f} {_Q[3]*S:.0f}" role="img" aria-label="{title}" font-family="var(--plan,Inter),Inter,Arial,sans-serif" {extra}>{b}{"".join(s.o)}</svg>'
+        w,h=_Q[2]*S,_Q[3]*S; t=h+marca.FAIXA; b=f'<rect width="{w:.0f}" height="{t:.0f}" fill="{bg}"/>' if bg else ''
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {t:.0f}" role="img" aria-label="{title}" font-family="var(--plan,Inter),Inter,Arial,sans-serif" {extra}>{b}{"".join(s.o)}{marca.assinatura(w,h)}</svg>'
 def cadeira(d,x,y,rot=0,c=WOOD): d.rect(x-.21,y-.20,x+.21,y+.22,c,INK,1.3,.05,rot)
 def planta_verde(d,x,y,r):
     for k in range(7):

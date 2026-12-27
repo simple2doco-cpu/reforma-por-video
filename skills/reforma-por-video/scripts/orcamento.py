@@ -10,6 +10,7 @@ linhas.py define:
   FONTES      [(o que foi consultado, nome da fonte, link), ...]
   NOTAS       [frases para a aba Fontes]"""
 import sys,os,json,math,runpy
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import marca
 NIV=('Econômico','Médio','Alto')
 def r10(x): return int(math.floor(x/10+.5)*10)
 def total(m,i):
@@ -43,6 +44,7 @@ def xlsx(m,arq):
         if f2: ws.cell(r,2,f2); ws.cell(r,3,0); ws.cell(r,4,0); ws.cell(r,5,f'=SUM(B{r}:D{r})')
         else: ws.cell(r,5,f'=ROUND(B3*(SUM(B{P}:C{AD})),-1)')
         for c in (2,3,4,5,12): ws.cell(r,c).number_format=R
+    marca.planilha(ws,RS+2)
     for c,w in zip('ABCDEFGHIJKLMN',(44,13,13,15,13,30,11,9,13,13,13,14,13,46)): ws.column_dimensions[c].width=w
     ws.freeze_panes=ws.cell(P,2); wp['A1']='Nível em uso'; wp['B1']='=MATCH(Orçamento!B1,B3:D3,0)'; wp['A2']='Administração da obra'; wp['A3']='Padrão'
     for i in range(3): wp.cell(2,2+i,m['ADM'][i]).number_format='0%'
@@ -59,7 +61,7 @@ def xlsx(m,arq):
 def gerar(arq,saida='.'):
     m=runpy.run_path(arq); os.makedirs(saida,exist_ok=True); T=[total(m,i) for i in range(3)]
     J=dict(grupos=[dict(nome=g,itens=[dict(n=it[0],d=it[1],q=it[2],u=it[3],b=it[7],v=[[r10(it[2]*it[4+k][i]) for k in range(3)] for i in range(3)]) for it in LL]) for g,LL in m['G']],fontes=m['FONTES'],niveis=[{k:v for k,v in t.items() if k!='grupos'} for t in T])
-    json.dump(J,open(f'{saida}/orc.json','w'),ensure_ascii=False); xlsx(m,f"{saida}/{m['NOME']}.xlsx"); return J,T
+    json.dump(J,open(f'{saida}/orc.json','w',encoding='utf-8'),ensure_ascii=False); xlsx(m,f"{saida}/{m['NOME']}.xlsx"); return J,T
 if __name__=='__main__':
     if len(sys.argv)<2: sys.exit(__doc__)
     J,T=gerar(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else '.')
