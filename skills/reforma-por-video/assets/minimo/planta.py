@@ -10,4 +10,4 @@ def proposta():
     d.rect(.18,2.6,1.06,4.6,FAB,r=.08); d.circ(1.65,3.6,.35,PEDRA); d.rect(1.30,.15,3.20,.76,PEDRA); d.rect(2.05,.27,2.50,.65,AZ,r=.04); cama(d,4.75,5.02,1.58,1.98,180); vaso_lavatorio(d,4.10,.17)
     planta_verde(d,.45,4.80,.2); d.label(1.7,2.15,'Sala e cozinha','14,9 m²',halo='#f1e4cf'); d.label(4.0,2.45,'Quarto','7,6 m²',halo='#f1e4cf',sz=30); d.label(5.1,1.05,'Banho','4,5 m²',halo='#e9ecea',sz=30)
     d.dim((.15,-.35),(3.20,-.35),'3,05'); d.dim((-.35,.15),(-.35,5.05),'4,90',vert=True); d.escala(3.4,-.45); return d
-if __name__=='__main__': open('proposta.svg','w').write(proposta().svg('Planta proposta',bg='#ffffff'))
+if __name__=='__main__': open('proposta.svg','w',encoding='utf-8').write(proposta().svg('Planta proposta',bg='#ffffff'))
