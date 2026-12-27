@@ -6,7 +6,7 @@
 <meta name="claude:search" content="{{BUSCA}}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..750&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..750&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fbfbfa;--ink:#1b1a18;--mut:#5c5954;--line:#d8d6d1;--panel:#f0efec;--ama:#f2c230;--link:#1f4e6b;--sel:#1b1a18;--selt:#fff;--c1:#1f4e6b;--c2:#6aa0bb;--c3:#c39a5f;--c4:#a9a59d;--plan:Archivo;--f:Archivo,"Helvetica Neue",Arial,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141413;--ink:#f0eeea;--mut:#b3afa7;--line:#3c3a36;--panel:#211f1d;--link:#8cc4e2;--sel:#f0eeea;--selt:#141413;--c1:#7dbbdb;--c2:#3f7f9f;--c3:#d0ab74;--c4:#77736b}}
@@ -135,6 +135,27 @@ details ul{padding-left:20px;margin-top:6px;font-size:15.5px}details li{margin:5
 .cuid h3{font-size:19px;margin-bottom:4px;font-stretch:104%}
 footer{max-width:1180px;margin:46px auto 0;padding:22px 20px 56px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 footer p{max-width:70ch}
+/* simple2do */
+.s2d-topo,.s2d-fim{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:14px;line-height:1.4;color:var(--mut)}
+.s2d-topo{padding:10px 20px;border-bottom:1px solid var(--line)}
+.s2d-topo svg{width:112px}.s2d-fim svg{width:132px}
+.s2d-topo>a,.s2d-fim>a{color:var(--ink)}
+.s2d-fim{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.s2d-convite{--s2dt:"Plus Jakarta Sans",var(--f);background:#111827;color:#f9fafb;border-radius:14px;padding:28px 24px;margin:46px 20px 0;display:grid;gap:22px}
+.s2d-convite h2{font:800 clamp(25px,6.2vw,34px)/1.12 var(--s2dt);letter-spacing:-.03em;margin:8px 0 10px}
+.s2d-convite p{color:#d1d5db;max-width:52ch}
+.s2d-convite .s2d-r{font-size:14px;color:#a78bfa}
+.s2d-v strong{display:block;font:800 clamp(46px,13.5vw,64px)/1 var(--s2dt);letter-spacing:-.045em;color:#fff;white-space:nowrap}
+.s2d-v small{display:block;color:#a78bfa;font-size:22px;line-height:1.2;letter-spacing:-.02em;margin-bottom:2px}
+.s2d-v span{display:block;font-size:14.5px;margin-top:8px}
+.s2d-p>a{display:inline-block;margin-top:16px;background:#f9fafb;color:#111827;font:700 16.5px/1 var(--s2dt);text-decoration:none;border-radius:999px;padding:15px 22px}
+.s2d-p>a i{font-style:normal;color:#ff6b35;font-weight:800;margin-left:4px}
+.s2d-convite.c2{background:#f5f3ff;color:#111827}
+.s2d-convite.c2 p{color:#374151}.s2d-convite.c2 .s2d-r,.s2d-convite.c2 small{color:#7c3aed}.s2d-convite.c2 strong{color:#111827}.s2d-convite.c2 .s2d-p>a{background:#111827;color:#f9fafb}
+@media (min-width:760px){.s2d-convite{grid-template-columns:1fr auto;align-items:center;gap:44px;padding:34px 40px}}
+@media (min-width:1220px){.s2d-convite{max-width:1140px;margin-left:auto;margin-right:auto}}
+:root[data-theme=dark] .s2d-topo,:root[data-theme=dark] .s2d-fim{--s2d2:#a78bfa}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .s2d-topo,:root:not([data-theme=light]) .s2d-fim{--s2d2:#a78bfa}}
 /* ampliar */
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#111;color:#fff;overflow:hidden}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -150,6 +171,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 </style>
 </head>
 <body>
+{{S2D_TOPO}}
 <header class="capa">
  <figure>{{CAPA}}<figcaption>{{LEGENDA_CAPA}}</figcaption></figure>
  <div class="capatxt">
@@ -190,6 +212,7 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
    {{NOTA_NOVA}}</div>
  </div>
 </section>
+{{S2D_CONVITE_1}}
 <section id="imagens">
  <h2>Como ficaria</h2>
  <p class="intro">{{INTRO_IMAGENS}}</p>
@@ -213,12 +236,13 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  <ul class="eco">{{ECO}}</ul>
  <details><summary>De onde vieram os preços</summary><ul>{{FON}}</ul></details>
 </section>
+{{S2D_CONVITE_2}}
 <section id="antes">
  <h2>Antes de quebrar</h2>
  <div class="cuid">{{CUID}}</div>
 </section>
 </main>
-<footer><p>{{RODAPE}}</p></footer>
+<footer><p>{{RODAPE}}</p>{{S2D_RODAPE}}</footer>
 <dialog id="z" aria-label="Imagem ampliada"><div class="zb"><span></span><button type="button" data-a="g">Aproximar</button><button type="button" data-a="x">Fechar</button></div><div class="za" tabindex="0"></div><div class="zn"><button type="button" data-a="-1">Anterior</button><button type="button" data-a="1">Próxima</button></div></dialog>
 <script>
 (()=>{const d=document,$=(s,e=d)=>e.querySelector(s),$$=(s,e=d)=>[...e.querySelectorAll(s)];d.documentElement.classList.add('js');
@@ -227,6 +251,7 @@ const F=v=>v?Math.round(v).toLocaleString('pt-BR'):'–',set=(k,v,t)=>$$('[data-
 function nivel(i){const N=D.n[i];D.g.forEach((G,g)=>{const s=[0,0,0];G.forEach((v,l)=>{v[i].forEach((x,k)=>{s[k]+=x;set(g+'.'+l+'.'+k,x)});set(g+'.'+l+'.t',v[i].reduce((a,b)=>a+b))});s.forEach((x,k)=>set(g+'.g.'+k,x));set(g+'.g.t',s.reduce((a,b)=>a+b))});
 ['obra','material','moveis','res','adm','total'].forEach(k=>set(k,N[k]));set('padm',0,Math.round(N.padm*100)+'%');[N.obra,N.material,N.moveis,N.res].forEach((v,k)=>$('.barra .b'+(k+1)).style.flex=v+' 0 0');
 $$('.nivel button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+const HJ=new Date(),DT=new Date(HJ-HJ.getTimezoneOffset()*6e4).toISOString().slice(0,10);$$('.s2d-convite').forEach(e=>{const f=DT>e.dataset.ate;$('.s2d-v',e).hidden=f;$('.s2d-x',e).hidden=!f});
 $$('.nivel button').forEach(b=>b.onclick=()=>nivel(+b.dataset.n));nivel(1);
 $$('.g button').forEach(b=>b.onclick=()=>{const f=b.closest('tbody').classList.toggle('fechado');b.setAttribute('aria-expanded',!f)});
 $$('.duas .sel button').forEach(b=>b.onclick=()=>{const p=b.closest('.duas');p.dataset.v=b.dataset.v;$$('.sel button',p).forEach(x=>x.setAttribute('aria-pressed',x===b))});
