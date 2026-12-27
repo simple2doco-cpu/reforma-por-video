@@ -1,0 +1,14 @@
+{
+  "name": "reforma-por-video",
+  "displayName": "Reforma por vídeo",
+  "version": "1.1.0",
+  "description": "Transforma o vídeo da visita a um imóvel em planta atual, proposta de reforma, nova planta mobiliada, imagens 3D simuladas, orçamento estimado e uma página HTML com tudo. As medidas e os custos são estimativas e não substituem arquiteto nem engenheiro.",
+  "author": {
+    "name": "simple2do",
+    "url": "https://www.simple2do.com.br"
+  },
+  "homepage": "https://github.com/simple2doco-cpu/reforma-por-video",
+  "repository": "https://github.com/simple2doco-cpu/reforma-por-video",
+  "license": "MIT",
+  "keywords": ["reforma", "planta baixa", "arquitetura", "orçamento", "3d"]
+}
