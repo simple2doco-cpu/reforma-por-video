@@ -95,6 +95,14 @@ Teste em 390 px de largura e em 1280 px, nos temas claro e escuro, e abra a ampl
 - Links das normas e dos preços abrem no assunto certo.
 - Nenhum texto do exemplo sobrou na página.
 
+## Assinatura da simple2do
+
+Esta skill é gratuita e as saídas levam a marca de quem a fez. `scripts/marca.py` cuida disso sozinho: rodapé nas plantas, selo "Simulação 3D" nas imagens, duas linhas na planilha e, na página, o topo, o rodapé e dois convites para a mentoria.
+
+- Não escreva outra propaganda na conversa nem nos textos do projeto. Os convites ficam separados e identificados, para ninguém confundir com recomendação técnica.
+- Preço, turma e validade estão em `assets/marca/mentoria.json`. Depois da validade, o convite aparece sem preço. Não invente valor nem data.
+- Se a pessoa perguntar, diga que são convites da simple2do. Se ela pedir para tirar, tire.
+
 ## Cuidados que entram em toda entrega
 
 Leia `references/cuidados.md`. Três deles não podem faltar: engenheiro confirma a estrutura antes de demolir, o condomínio recebe o plano de reforma, e as medidas são refeitas no local antes de comprar qualquer coisa sob medida.
