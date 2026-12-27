@@ -22,7 +22,7 @@ Uma skill gratuita da [simple2do](https://simple2do.com.br) para o Claude. Você
 ### No aplicativo do Claude (sem programar)
 
 1. Baixe o arquivo [reforma-por-video.zip](reforma-por-video.zip).
-2. Nas configurações do Claude, procure a área de skills e envie o `.zip`.
+2. No computador, abra o Claude, clique em **Plugins** na barra lateral, depois em **Add** e **Upload plugin**, e envie o `.zip`. Se a sua barra mostrar **Customize**, o caminho é Customize, Skills, **+**, Upload a skill.
 3. Abra uma conversa nova, anexe o vídeo e peça a reforma.
 
 A skill precisa que a execução de código esteja ligada no seu Claude. As opções mudam conforme o plano e a versão do aplicativo.
@@ -59,6 +59,10 @@ Diga o orçamento, a cidade, o que não pode mudar e quais móveis precisam cabe
 - As imagens são simulações, e o orçamento serve para planejar. O preço fechado depende de visita.
 - Os preços do exemplo são de dezembro de 2026, no Rio de Janeiro. A skill pesquisa os da sua cidade a cada projeto.
 
+## Por que aparece a marca da simple2do
+
+A skill é gratuita. Em troca, as plantas, as imagens, a planilha e a página saem com a assinatura da simple2do, e a página traz dois convites para a nossa [mentoria](https://www.simple2do.com.br/mentoria). Eles ficam separados do projeto e não mudam nenhuma medida, preço ou recomendação.
+
 ## O que tem na pasta
 
 | Caminho | Conteúdo |
@@ -66,6 +70,7 @@ Diga o orçamento, a cidade, o que não pode mudar e quais móveis precisam cabe
 | `SKILL.md` | O passo a passo que o Claude segue |
 | `references/` | Regras de medição, projeto, imagens, orçamento e cuidados |
 | `scripts/` | Desenho da planta, 3D, contas e montagem da página |
+| `assets/marca/` | Logotipo, selo e dados do convite |
 | `assets/minimo/` | Conjugado simples, para começar |
 | `assets/exemplo/` | Apartamento completo, para copiar trechos |
 
