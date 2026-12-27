@@ -63,6 +63,13 @@ Diga o orçamento, a cidade, o que não pode mudar e quais móveis precisam cabe
 
 A skill é gratuita. Em troca, as plantas, as imagens, a planilha e a página saem com a assinatura da simple2do, e a página traz dois convites para a nossa [mentoria](https://www.simple2do.com.br/mentoria). Eles ficam separados do projeto e não mudam nenhuma medida, preço ou recomendação.
 
+## O que a skill baixa e para onde vão os seus dados
+
+- O vídeo e as fotos ficam na sua conversa com o Claude. Nenhum script da skill envia esses arquivos, nem qualquer outro dado, para a simple2do ou para outro serviço.
+- O `instalar.sh` baixa bibliotecas públicas do Python (PyPI), incluindo o Blender (`bpy`), e o navegador Chromium pelo Playwright.
+- Para o orçamento, o Claude pesquisa preços na internet. Não coloque endereço nem nome de morador no pedido.
+- A página gerada carrega as letras do Google Fonts quando é aberta, e os links da simple2do só abrem se você clicar.
+
 ## O que tem na pasta
 
 | Caminho | Conteúdo |
