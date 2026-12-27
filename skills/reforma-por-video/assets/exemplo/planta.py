@@ -186,5 +186,5 @@ def proposta(rotulos=True):
     return d
 if __name__=='__main__':
     for n,f,t in (('atual',atual,'Planta baixa atual'),('obra',obra,'Planta de demolir e construir'),('proposta',proposta,'Planta baixa proposta, mobiliada')):
-        open(n+'.svg','w').write(f().svg(t,bg='#ffffff'))
+        open(n+'.svg','w',encoding='utf-8').write(f().svg(t,bg='#ffffff'))
     print('social',round(social.area,2))
